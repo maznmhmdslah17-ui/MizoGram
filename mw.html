@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MizoWhats</title>
+<link rel="manifest" href="manifestw.json">
+<link rel="icon" href="IMG_٢٠٢٦١١٠٥_٠٩٣٥٢٧_328.jpg">
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#0b141a;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{background:#075e54;padding:10px 14px;display:flex;align-items:center;gap:12px}
+header img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #25d366}
+header b{font-size:20px}
+header small{display:block;color:#d9fdd3}
+#msgs{flex:1;overflow:auto;padding:16px}
+.msg{background:#202c33;padding:8px 11px;border-radius:10px;margin:6px 0;max-width:80%;width:fit-content}
+.me{background:#005c4b;margin-right:auto}
+.msg b{color:#25d366;font-size:13px;display:block}
+.msg small{display:block;text-align:left;color:#aebac1;font-size:11px}
+#bar{display:flex;gap:8px;padding:8px}
+input{flex:1;padding:13px;border:0;outline:0;border-radius:24px;background:#202c33;color:#fff;font-size:16px}
+button{border:0;border-radius:50%;width:50px;height:50px;background:#25d366;color:#fff;font-size:20px}
+</style>
+</head>
+<body>
+<header>
+<img src="IMG_٢٠٢٦١١٠٥_٠٩٣٥٢٧_328.jpg">
+<div><b>MizoWhats 💚</b><small id="status">بيتصل...</small></div>
+</header>
+<div id="msgs"><div class="msg"><b>ميزو 💚</b>أهلًا بيكم في MizoWhats بتاعي 🔥</div></div>
+<div id="bar">
+<input id="text" placeholder="اكتب رسالة">
+<button onclick="send()">➤</button>
+</div>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
+let myName=localStorage.getItem("mizoName");
+if(!myName){myName=prompt("اكتب اسمك")||"زائر";localStorage.setItem("mizoName",myName);}
+let myId=Math.random().toString(36).slice(2);
+let client=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{clientId:"mizow_"+myId,clean:true});
+let topic="mizowhats/mazen/chat2026";
+client.on("connect",()=>{
+ document.getElementById("status").textContent="متصل ✅ "+myName;
+ client.subscribe(topic,{qos:1});
+});
+client.on("message",(t,m)=>{
+ let d=JSON.parse(m.toString());
+ if(d.id!==myId)add(d.name,d.text,false);
+});
+function add(name,text,me){
+ let box=document.getElementById("msgs");
+ box.innerHTML+='<div class="msg '+(me?'me':'')+'"><b>'+name+'</b>'+text+'<small>'+new Date().toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})+(me?' ✔✔':'')+'</small></div>';
+ box.scrollTop=box.scrollHeight;
+}
+function send(){
+ let t=document.getElementById("text");
+ if(!t.value.trim())return;
+ let v=t.value;t.value="";
+ add(myName,v,true);
+ client.publish(topic,JSON.stringify({id:myId,name:myName,text:v}),{qos:1,retain:true});
+}
+document.getElementById("text").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+</script>
+</body>
+</html>
