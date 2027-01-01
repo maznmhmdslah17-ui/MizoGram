@@ -1,11 +1,10 @@
-{
-  "name": "MizoClone",
-  "short_name": "MizoClone",
-  "start_url": "mizoclone.html",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#7c3aed",
-  "icons": [
+"icons": [
+    {
+      "src": "https://github.com/maznmhmdslah17-ui.png?size=512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+]
     {
       "src": "IMG_.٩٢٥٢٧_٢٠٢٦١١٠٥_328.jpg", 
       "sizes": "512x512",
