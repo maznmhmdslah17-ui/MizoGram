@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MizoClone - مازن محمد</title>
+<link rel="manifest" href="mizoclone.json">
+<meta name="theme-color" content="#7c3aed">
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:20px}
+h1{text-align:center}
+#photo{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:auto;border:3px solid #7c3aed;background:#1e293b}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px}
+.card{background:#1e293b;border-radius:20px;padding:18px 5px;text-align:center;position:relative}
+.icon{width:60px;height:60px;border-radius:18px;margin:auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
+.name{margin-top:10px;font-size:14px}
+.del{position:absolute;top:5px;left:8px;background:none;border:0;color:#f87171;font-size:18px}
+.add{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#7c3aed;color:#fff;border:0;border-radius:30px;padding:15px 30px;font-size:18px}
+.modal{display:none;position:fixed;inset:0;background:#000a;align-items:end}
+.box{background:#1e293b;width:100%;border-radius:25px 25px 0 0;padding:20px}
+.app{width:100%;padding:15px;margin:8px 0;border:0;border-radius:15px;font-size:17px;color:#fff}
+</style>
+</head>
+<body>
+<h1>📱 MizoClone</h1>
+<img id="photo">
+<p style="text-align:center">صنع بواسطة مازن محمد 👑</p>
+<div class="grid" id="grid"></div>
+<button class="add" onclick="modal.style.display='flex'">+ إضافة نسخة</button>
+<div class="modal" id="modal" onclick="if(event.target==this)this.style.display='none'">
+<div class="box">
+<h3>اختار التطبيق</h3>
+<button class="app" style="background:#25d366" onclick="addClone('واتساب','W','#25d366','https://web.whatsapp.com')">واتساب</button>
+<button class="app" style="background:#229ed9" onclick="addClone('تليجرام','T','#229ed9','https://web.telegram.org/k/')">تليجرام</button>
+<button class="app" style="background:#1877f2" onclick="addClone('فيسبوك','f','#1877f2','https://m.facebook.com')">فيسبوك</button>
+<button class="app" style="background:#e1306c" onclick="addClone('انستجرام','◎','#e1306c','https://www.instagram.com')">انستجرام</button>
+</div>
+</div>
+<script>
+fetch('https://api.github.com/repos/maznmhmdslah17-ui/MizoGram/contents/')
+.then(r=>r.json()).then(f=>{let p=f.find(x=>x.name.endsWith('.jpg'));if(p)photo.src=p.download_url});
+let clones=JSON.parse(localStorage.getItem('clones')||'[]');
+function save(){localStorage.setItem('clones',JSON.stringify(clones));draw()}
+function addClone(name,letter,color,url){
+let n=clones.filter(c=>c.app==name).length+1;
+clones.push({app:name,name:name+' '+n,letter,color,url});
+modal.style.display='none';save();
+}
+function draw(){
+grid.innerHTML=clones.map((c,i)=>`
+<div class="card" onclick="location.href='${c.url}'">
+<button class="del" onclick="event.stopPropagation();clones.splice(${i},1);save()">✕</button>
+<div class="icon" style="background:${c.color}">${c.letter}</div>
+<div class="name">${c.name}</div></div>`).join('')||'<p>لسه مفيش نسخ، دوس إضافة نسخة</p>';
+}
+draw();
+</script>
+</body>
+</html>
