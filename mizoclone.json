@@ -1,9 +1,7 @@
 {
-  "name": "MizoClone - مازن محمد",
+  "name": "MizoClone",
   "short_name": "MizoClone",
-  "id": "mizoclone.html",
   "start_url": "mizoclone.html",
-  "scope": "mizoclone.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#7c3aed",
@@ -11,8 +9,7 @@
     {
       "src": "IMG_٢٠٢٦١١٠٥_٩٢٥٢٧_328.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/jpeg"
     }
   ]
 }
